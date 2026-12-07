@@ -7,7 +7,11 @@ defmodule BlockPlasma do
 
   def start do
     IO.puts("\n=== BLOCK PLASMA ===")
-    IO.puts("Clear clusters of 2+ matching plasma blocks to charge your Plasma Reactor!")
+
+    IO.puts(
+      "Clear clusters of 2+ matching plasma blocks to charge your Plasma Reactor!"
+    )
+
     IO.puts("Larger clusters increase your score multiplier.\n")
 
     state = %__MODULE__{board: generate_board()}
@@ -36,7 +40,10 @@ defmodule BlockPlasma do
             handle_move(state, pos)
 
           :error ->
-            IO.puts("Invalid input. Use two numbers separated by a space (0-#{@height - 1}).")
+            IO.puts(
+              "Invalid input. Use two numbers separated by a space (0-#{@height - 1})."
+            )
+
             loop(state)
         end
     end
@@ -52,11 +59,19 @@ defmodule BlockPlasma do
         cluster = find_cluster(state.board, pos, color, MapSet.new())
 
         if MapSet.size(cluster) < 2 do
-          IO.puts("Cluster too small! You need at least 2 connected blocks of the same color.")
+          IO.puts(
+            "Cluster too small! You need at least 2 connected blocks of the same color."
+          )
+
           loop(state)
         else
           count = MapSet.size(cluster)
-          new_multiplier = if count >= 5, do: state.multiplier + 1, else: max(1, state.multiplier)
+
+          new_multiplier =
+            if count >= 5,
+              do: state.multiplier + 1,
+              else: max(1, state.multiplier)
+
           gained_plasma = count * 10
           gained_score = count * 25 * new_multiplier
 

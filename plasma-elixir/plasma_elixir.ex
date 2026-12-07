@@ -19,13 +19,21 @@ defmodule PlasmaElixir do
     }
 
     IO.puts("\n=== PLASMA ELIXIR ===")
-    IO.puts("Harvest plasma, brew elixirs, earn coins & XP, and upgrade your gear.")
+
+    IO.puts(
+      "Harvest plasma, brew elixirs, earn coins & XP, and upgrade your gear."
+    )
+
     loop(state)
   end
 
   defp loop(state) do
     print_status(state)
-    IO.puts("\nActions: [1] Harvest Plasma  [2] Brew Elixir  [3] Upgrade Gear  [q] Quit")
+
+    IO.puts(
+      "\nActions: [1] Harvest Plasma  [2] Brew Elixir  [3] Upgrade Gear  [q] Quit"
+    )
+
     input = IO.gets("> ") |> to_string() |> String.trim() |> String.downcase()
 
     case input do
@@ -98,7 +106,10 @@ defmodule PlasmaElixir do
           xp: s.xp + xp_earned
       }
     else
-      IO.puts("Need #{cost} Plasma to brew (you have #{s.plasma}). Harvest more first!")
+      IO.puts(
+        "Need #{cost} Plasma to brew (you have #{s.plasma}). Harvest more first!"
+      )
+
       s
     end
   end

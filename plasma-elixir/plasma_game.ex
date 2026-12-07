@@ -7,7 +7,10 @@ defmodule PlasmaGame do
 
   def start do
     IO.puts("\n=== PLASMA ELIXIR ALCHEMIST ===")
-    IO.puts("Harvest plasma, brew elixirs, and upgrade your reactor before it melts down!\n")
+
+    IO.puts(
+      "Harvest plasma, brew elixirs, and upgrade your reactor before it melts down!\n"
+    )
 
     initial_state = %{
       plasma: 20,
@@ -22,14 +25,18 @@ defmodule PlasmaGame do
   end
 
   defp loop(%{heat: heat, max_heat: max_heat}) when heat >= max_heat do
-    IO.puts("\n💥 CRITICAL MELTDOWN! Reactor heat hit #{heat}/#{max_heat}. Game Over!")
+    IO.puts(
+      "\n💥 CRITICAL MELTDOWN! Reactor heat hit #{heat}/#{max_heat}. Game Over!"
+    )
   end
 
   defp loop(state) do
     print_status(state)
 
     choice =
-      IO.gets("\nChoose action: [H]arvest | [B]rew | [C]ool | [U]pgrade | [Q]uit > ")
+      IO.gets(
+        "\nChoose action: [H]arvest | [B]rew | [C]ool | [U]pgrade | [Q]uit > "
+      )
       |> String.trim()
       |> String.upcase()
 
@@ -57,8 +64,15 @@ defmodule PlasmaGame do
 
   defp print_status(s) do
     IO.puts("\n-----------------------------------------")
-    IO.puts("⚡ Plasma: #{s.plasma} | 💰 Credits: #{s.credits} | 🔥 Heat: #{s.heat}/#{s.max_heat}")
-    IO.puts("🔧 Harvester Lvl: #{s.harvester_lvl} | ❄️ Cooler Lvl: #{s.cooler_lvl}")
+
+    IO.puts(
+      "⚡ Plasma: #{s.plasma} | 💰 Credits: #{s.credits} | 🔥 Heat: #{s.heat}/#{s.max_heat}"
+    )
+
+    IO.puts(
+      "🔧 Harvester Lvl: #{s.harvester_lvl} | ❄️ Cooler Lvl: #{s.cooler_lvl}"
+    )
+
     IO.puts("-----------------------------------------")
   end
 
@@ -80,7 +94,8 @@ defmodule PlasmaGame do
       )
     end)
 
-    pick = IO.gets("Select recipe number (or Enter to cancel) > ") |> String.trim()
+    pick =
+      IO.gets("Select recipe number (or Enter to cancel) > ") |> String.trim()
 
     case Map.get(@recipes, pick) do
       nil ->
@@ -117,7 +132,10 @@ defmodule PlasmaGame do
     cooler_cost = state.cooler_lvl * 50
 
     IO.puts("\nUpgrades:")
-    IO.puts("  [1] Upgrade Harvester (Cost: #{harvester_cost} credits) - More plasma per harvest")
+
+    IO.puts(
+      "  [1] Upgrade Harvester (Cost: #{harvester_cost} credits) - More plasma per harvest"
+    )
 
     IO.puts(
       "  [2] Upgrade Cooler (Cost: #{cooler_cost} credits) - Stronger cooling & +20 max heat"
@@ -128,10 +146,17 @@ defmodule PlasmaGame do
     cond do
       pick == "1" and state.credits >= harvester_cost ->
         IO.puts("⬆️ Harvester upgraded to Level #{state.harvester_lvl + 1}!")
-        %{state | credits: state.credits - harvester_cost, harvester_lvl: state.harvester_lvl + 1}
+
+        %{
+          state
+          | credits: state.credits - harvester_cost,
+            harvester_lvl: state.harvester_lvl + 1
+        }
 
       pick == "2" and state.credits >= cooler_cost ->
-        IO.puts("⬆️ Cooler upgraded to Level #{state.cooler_lvl + 1}! Max heat increased.")
+        IO.puts(
+          "⬆️ Cooler upgraded to Level #{state.cooler_lvl + 1}! Max heat increased."
+        )
 
         %{
           state

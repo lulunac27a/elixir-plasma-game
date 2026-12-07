@@ -4,7 +4,10 @@ defmodule PlasmaElixir do
 
   def start do
     IO.puts("\n=== 🧪 PLASMA ELIXIR REACTOR ===")
-    IO.puts("Goal: Reach #{@target_score} Score before your reactor melts down!")
+
+    IO.puts(
+      "Goal: Reach #{@target_score} Score before your reactor melts down!"
+    )
 
     IO.puts(
       "Higher heat increases your score multiplier, but hitting #{@max_heat}% heat causes a meltdown.\n"
@@ -27,7 +30,10 @@ defmodule PlasmaElixir do
   end
 
   defp loop(%{score: score} = state) when score >= @target_score do
-    IO.puts("\n🏆 REACTOR STABILIZED! You reached #{score} points in #{state.turn} turns!")
+    IO.puts(
+      "\n🏆 REACTOR STABILIZED! You reached #{score} points in #{state.turn} turns!"
+    )
+
     IO.puts("Final Refined Elixir: #{state.refined_elixir}")
   end
 
@@ -37,7 +43,11 @@ defmodule PlasmaElixir do
     IO.puts("-----------------------------------------")
     IO.puts("Turn #{state.turn} | Score: #{state.score}/#{@target_score}")
     IO.puts("🔥 Heat: #{state.heat}% (#{multiplier}x Multiplier)")
-    IO.puts("⚡ Raw Plasma: #{state.raw_plasma} | 🧪 Refined Elixir: #{state.refined_elixir}")
+
+    IO.puts(
+      "⚡ Raw Plasma: #{state.raw_plasma} | 🧪 Refined Elixir: #{state.refined_elixir}"
+    )
+
     IO.puts("-----------------------------------------")
     IO.puts("[1] Siphon Plasma   (+Plasma, +Heat)")
     IO.puts("[2] Refine Elixir   (Convert Plasma to Score x Multiplier, +Heat)")
@@ -52,7 +62,9 @@ defmodule PlasmaElixir do
     gained_plasma = Enum.random(15..30)
     added_heat = Enum.random(12..22)
 
-    IO.puts("\n⚡ Siphoned #{gained_plasma} units of Raw Plasma! Heat rose by #{added_heat}%.")
+    IO.puts(
+      "\n⚡ Siphoned #{gained_plasma} units of Raw Plasma! Heat rose by #{added_heat}%."
+    )
 
     %{
       state

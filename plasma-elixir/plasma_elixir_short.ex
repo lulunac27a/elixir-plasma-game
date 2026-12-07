@@ -35,14 +35,18 @@ defmodule PlasmaElixir do
     selected
   end
 
-  def multi_spin(count, plasma_pool \\ @elixirs) when is_integer(count) and count > 0 do
+  def multi_spin(count, plasma_pool \\ @elixirs)
+      when is_integer(count) and count > 0 do
     for _ <- 1..count, do: spin(plasma_pool)
   end
 
   def bundle_spin(plasma_pool \\ @elixirs) do
     # Guarantees at least one :rare or higher pull on the final spin
     first_two = multi_spin(2, plasma_pool)
-    rare_or_better = Enum.filter(plasma_pool, &(&1.rarity in [:rare, :epic, :legendary]))
+
+    rare_or_better =
+      Enum.filter(plasma_pool, &(&1.rarity in [:rare, :epic, :legendary]))
+
     guaranteed_pull = spin(rare_or_better)
 
     first_two ++ [guaranteed_pull]
