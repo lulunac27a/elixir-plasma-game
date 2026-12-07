@@ -5,7 +5,10 @@ defmodule PlasmaElixir do
   def start do
     IO.puts("\n=== 🧪 PLASMA ELIXIR REACTOR ===")
     IO.puts("Goal: Reach #{@target_score} Score before your reactor melts down!")
-    IO.puts("Higher heat increases your score multiplier, but hitting #{@max_heat}% heat causes a meltdown.\n")
+
+    IO.puts(
+      "Higher heat increases your score multiplier, but hitting #{@max_heat}% heat causes a meltdown.\n"
+    )
 
     initial_state = %{
       raw_plasma: 0,
@@ -51,10 +54,11 @@ defmodule PlasmaElixir do
 
     IO.puts("\n⚡ Siphoned #{gained_plasma} units of Raw Plasma! Heat rose by #{added_heat}%.")
 
-    %{state |
-      raw_plasma: state.raw_plasma + gained_plasma,
-      heat: state.heat + added_heat,
-      turn: state.turn + 1
+    %{
+      state
+      | raw_plasma: state.raw_plasma + gained_plasma,
+        heat: state.heat + added_heat,
+        turn: state.turn + 1
     }
     |> loop()
   end
@@ -70,14 +74,17 @@ defmodule PlasmaElixir do
     earned_score = round(base_points * multiplier)
     added_heat = Enum.random(8..15)
 
-    IO.puts("\n🧪 Refined #{state.raw_plasma} Plasma into Elixir for #{earned_score} points (#{multiplier}x)!")
+    IO.puts(
+      "\n🧪 Refined #{state.raw_plasma} Plasma into Elixir for #{earned_score} points (#{multiplier}x)!"
+    )
 
-    %{state |
-      raw_plasma: 0,
-      refined_elixir: state.refined_elixir + 1,
-      score: state.score + earned_score,
-      heat: state.heat + added_heat,
-      turn: state.turn + 1
+    %{
+      state
+      | raw_plasma: 0,
+        refined_elixir: state.refined_elixir + 1,
+        score: state.score + earned_score,
+        heat: state.heat + added_heat,
+        turn: state.turn + 1
     }
     |> loop()
   end
@@ -88,11 +95,7 @@ defmodule PlasmaElixir do
 
     IO.puts("\n❄️ Vented coolant! Heat dropped to #{new_heat}%.")
 
-    %{state |
-      heat: new_heat,
-      score: state.score + 25,
-      turn: state.turn + 1
-    }
+    %{state | heat: new_heat, score: state.score + 25, turn: state.turn + 1}
     |> loop()
   end
 

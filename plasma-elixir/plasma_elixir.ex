@@ -47,7 +47,9 @@ defmodule PlasmaElixir do
         |> loop()
 
       "q" ->
-        IO.puts("\nSession complete! Final Level #{state.level} | Elixirs Brewed: #{state.elixirs} | Coins: #{state.coins}")
+        IO.puts(
+          "\nSession complete! Final Level #{state.level} | Elixirs Brewed: #{state.elixirs} | Coins: #{state.coins}"
+        )
 
       _ ->
         IO.puts("Invalid choice. Pick 1, 2, 3, or q.")
@@ -57,10 +59,11 @@ defmodule PlasmaElixir do
 
   defp print_status(s) do
     xp_needed = xp_for_next_level(s.level)
+
     IO.puts(
       "\n[Lv.#{s.level} | XP: #{s.xp}/#{xp_needed}] " <>
-      "Plasma: #{s.plasma} | Elixirs: #{s.elixirs} | Coins: #{s.coins} " <>
-      "(Extractor Lv.#{s.extractor_lvl}, Cauldron Lv.#{s.cauldron_lvl})"
+        "Plasma: #{s.plasma} | Elixirs: #{s.elixirs} | Coins: #{s.coins} " <>
+        "(Extractor Lv.#{s.extractor_lvl}, Cauldron Lv.#{s.cauldron_lvl})"
     )
   end
 
@@ -84,7 +87,7 @@ defmodule PlasmaElixir do
 
       IO.puts(
         "Brewed a #{tier_name} Elixir! (-#{cost} Plasma, " <>
-        "+#{coins_earned} Coins, +#{xp_earned} XP)"
+          "+#{coins_earned} Coins, +#{xp_earned} XP)"
       )
 
       %{
@@ -105,8 +108,15 @@ defmodule PlasmaElixir do
     caul_cost = s.cauldron_lvl * 40
 
     IO.puts("\n--- Gear Upgrades ---")
-    IO.puts("[1] Upgrade Plasma Extractor (Lv.#{s.extractor_lvl} -> #{s.extractor_lvl + 1}) — #{ext_cost} Coins")
-    IO.puts("[2] Upgrade Elixir Cauldron  (Lv.#{s.cauldron_lvl} -> #{s.cauldron_lvl + 1}) — #{caul_cost} Coins")
+
+    IO.puts(
+      "[1] Upgrade Plasma Extractor (Lv.#{s.extractor_lvl} -> #{s.extractor_lvl + 1}) — #{ext_cost} Coins"
+    )
+
+    IO.puts(
+      "[2] Upgrade Elixir Cauldron  (Lv.#{s.cauldron_lvl} -> #{s.cauldron_lvl + 1}) — #{caul_cost} Coins"
+    )
+
     IO.puts("[b] Back")
 
     choice = IO.gets("> ") |> to_string() |> String.trim() |> String.downcase()
@@ -152,6 +162,7 @@ defmodule PlasmaElixir do
     if s.xp >= needed do
       next_lvl = s.level + 1
       IO.puts("*** LEVEL UP! You reached Level #{next_lvl}! ***")
+
       %{s | level: next_lvl, xp: s.xp - needed}
       |> check_level_up()
     else

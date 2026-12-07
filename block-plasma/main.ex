@@ -147,7 +147,10 @@ defmodule BlockPlasma do
   end
 
   defp render(state) do
-    IO.puts("\nScore: #{state.score} | Plasma: #{state.plasma} | Multiplier: #{state.multiplier}x | Turns Left: #{state.turns}")
+    IO.puts(
+      "\nScore: #{state.score} | Plasma: #{state.plasma} | Multiplier: #{state.multiplier}x | Turns Left: #{state.turns}"
+    )
+
     header = "    " <> Enum.map_join(0..(@width - 1), " ", &Integer.to_string/1)
     IO.puts(header)
     IO.puts("   " <> String.duplicate("-", @width * 2 + 1))

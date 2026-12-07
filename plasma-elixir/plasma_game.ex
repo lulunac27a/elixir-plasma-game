@@ -34,11 +34,21 @@ defmodule PlasmaGame do
       |> String.upcase()
 
     case choice do
-      "H" -> harvest(state) |> loop()
-      "B" -> brew(state) |> loop()
-      "C" -> cool(state) |> loop()
-      "U" -> upgrade(state) |> loop()
-      "Q" -> IO.puts("Shutting down reactor. Final Credits: #{state.credits}")
+      "H" ->
+        harvest(state) |> loop()
+
+      "B" ->
+        brew(state) |> loop()
+
+      "C" ->
+        cool(state) |> loop()
+
+      "U" ->
+        upgrade(state) |> loop()
+
+      "Q" ->
+        IO.puts("Shutting down reactor. Final Credits: #{state.credits}")
+
       _ ->
         IO.puts("Invalid command.")
         loop(state)
@@ -63,8 +73,11 @@ defmodule PlasmaGame do
 
   defp brew(state) do
     IO.puts("\nAvailable Elixirs:")
+
     Enum.each(@recipes, fn {key, r} ->
-      IO.puts("  [#{key}] #{r.name} (Cost: #{r.cost} plasma | +#{r.heat} heat | Sells for: #{r.credits} credits)")
+      IO.puts(
+        "  [#{key}] #{r.name} (Cost: #{r.cost} plasma | +#{r.heat} heat | Sells for: #{r.credits} credits)"
+      )
     end)
 
     pick = IO.gets("Select recipe number (or Enter to cancel) > ") |> String.trim()
@@ -79,7 +92,10 @@ defmodule PlasmaGame do
         state
 
       recipe ->
-        IO.puts("🧪 Brewed #{recipe.name}! Earned #{recipe.credits} credits (+#{recipe.heat} heat).")
+        IO.puts(
+          "🧪 Brewed #{recipe.name}! Earned #{recipe.credits} credits (+#{recipe.heat} heat)."
+        )
+
         %{
           state
           | plasma: state.plasma - recipe.cost,
@@ -102,7 +118,10 @@ defmodule PlasmaGame do
 
     IO.puts("\nUpgrades:")
     IO.puts("  [1] Upgrade Harvester (Cost: #{harvester_cost} credits) - More plasma per harvest")
-    IO.puts("  [2] Upgrade Cooler (Cost: #{cooler_cost} credits) - Stronger cooling & +20 max heat")
+
+    IO.puts(
+      "  [2] Upgrade Cooler (Cost: #{cooler_cost} credits) - Stronger cooling & +20 max heat"
+    )
 
     pick = IO.gets("Select upgrade (or Enter to cancel) > ") |> String.trim()
 
@@ -113,6 +132,7 @@ defmodule PlasmaGame do
 
       pick == "2" and state.credits >= cooler_cost ->
         IO.puts("⬆️ Cooler upgraded to Level #{state.cooler_lvl + 1}! Max heat increased.")
+
         %{
           state
           | credits: state.credits - cooler_cost,
