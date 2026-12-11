@@ -1,4 +1,6 @@
+# define the PlasmaElixir module, which simulates a plasma elixir game with harvesting, brewing, and upgrading mechanics.
 defmodule PlasmaElixir do
+  # define the tiers of elixirs available in the game, each with a level, name, coin reward, and XP reward.
   @tiers [
     {1, "Static Spark", 15, 10},
     {2, "Arc Surge", 40, 25},
@@ -7,6 +9,7 @@ defmodule PlasmaElixir do
     {5, "Singularity Brew", 460, 260}
   ]
 
+  # initialize the game state with default values for plasma, elixirs, coins, XP, level, and gear levels. Print the game introduction and start the main loop.
   def start do
     state = %{
       plasma: 0,
@@ -27,6 +30,7 @@ defmodule PlasmaElixir do
     loop(state)
   end
 
+  # main game loop that prints the current status, prompts the user for an action, and handles the action accordingly. The loop continues until the user quits.
   defp loop(state) do
     print_status(state)
 
@@ -34,8 +38,10 @@ defmodule PlasmaElixir do
       "\nActions: [1] Harvest Plasma  [2] Brew Elixir  [3] Upgrade Gear  [q] Quit"
     )
 
+    # prompt the user for input and normalize it to a lowercase string for easier handling.
     input = IO.gets("> ") |> to_string() |> String.trim() |> String.downcase()
 
+    # handle the user's input by calling the appropriate function for harvesting, brewing, upgrading, or quitting. After each action, check for level-ups and continue the loop.
     case input do
       "1" ->
         state
@@ -65,7 +71,9 @@ defmodule PlasmaElixir do
     end
   end
 
+  # print the current game status, including level, XP, plasma, elixirs, coins, and gear levels.
   defp print_status(s) do
+    # calculate the XP needed for the next level based on the current level.
     xp_needed = xp_for_next_level(s.level)
 
     IO.puts(
@@ -75,6 +83,7 @@ defmodule PlasmaElixir do
     )
   end
 
+  # calculate the amount of plasma harvested based on the extractor level, add a random bonus, and increase XP accordingly. Print the results and return the updated state.
   defp harvest_plasma(s) do
     base = 10 + (s.extractor_lvl - 1) * 6
     bonus = Enum.random(0..5)
@@ -85,6 +94,7 @@ defmodule PlasmaElixir do
     %{s | plasma: s.plasma + gained, xp: s.xp + xp_gain}
   end
 
+  # calculate the cost of brewing an elixir based on the cauldron level. If the player has enough plasma, brew the elixir, earn coins and XP, and print the results. If not enough plasma, print a warning and return the unchanged state.
   defp brew_elixir(s) do
     cost = max(15, 25 - (s.cauldron_lvl - 1) * 2)
 
@@ -114,8 +124,12 @@ defmodule PlasmaElixir do
     end
   end
 
+  # display the upgrade menu with options to upgrade the plasma extractor or elixir cauldron. Handle the user's choice and update the game state accordingly.
   defp upgrade_menu(s) do
+    # calculate the cost of upgrading the plasma extractor based on its current level.
     ext_cost = s.extractor_lvl * 30
+
+    # calculate the cost of upgrading the elixir cauldron based on its current level.
     caul_cost = s.cauldron_lvl * 40
 
     IO.puts("\n--- Gear Upgrades ---")
@@ -130,6 +144,7 @@ defmodule PlasmaElixir do
 
     IO.puts("[b] Back")
 
+    # prompt the user for their choice of upgrade or to go back, and handle the input accordingly.
     choice = IO.gets("> ") |> to_string() |> String.trim() |> String.downcase()
 
     case choice do
@@ -160,16 +175,20 @@ defmodule PlasmaElixir do
     end
   end
 
+  # determine the current tier of elixir based on the cauldron level. Return the corresponding tier tuple from the @tiers list.
   defp current_tier(cauldron_lvl) do
     idx = min(cauldron_lvl - 1, length(@tiers) - 1)
     Enum.at(@tiers, idx)
   end
 
+  # calculate the amount of XP needed to reach the next level based on the current level.
   defp xp_for_next_level(level), do: level * 100
 
+  # check if the player has enough XP to level up. If so, increase the level, reset the XP, and print a level-up message. Recursively check for additional level-ups if the player has enough XP for multiple levels.
   defp check_level_up(s) do
     needed = xp_for_next_level(s.level)
 
+    # check if the player's current XP is greater than or equal to the XP needed for the next level. If so, level up and print a message.
     if s.xp >= needed do
       next_lvl = s.level + 1
       IO.puts("*** LEVEL UP! You reached Level #{next_lvl}! ***")
@@ -182,4 +201,5 @@ defmodule PlasmaElixir do
   end
 end
 
+# start the game by calling the start function of the PlasmaElixir module, which initializes the game state and enters the main loop.
 PlasmaElixir.start()

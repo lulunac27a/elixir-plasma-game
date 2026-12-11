@@ -1,7 +1,11 @@
+# define the PlasmaElixir module, which simulates a plasma elixir game with harvesting, brewing, and upgrading mechanics.
 defmodule PlasmaElixir do
+  # define the maximum heat level before a meltdown occurs.
   @max_heat 100
+  # define the target score that the player needs to reach to stabilize the reactor and win the game.
   @target_score 2500
 
+  # initialize the game state with default values for raw plasma, refined elixir, heat, score, and turn count. Print the game introduction and start the main loop.
   def start do
     IO.puts("\n=== 🧪 PLASMA ELIXIR REACTOR ===")
 
@@ -13,6 +17,7 @@ defmodule PlasmaElixir do
       "Higher heat increases your score multiplier, but hitting #{@max_heat}% heat causes a meltdown.\n"
     )
 
+    # initialize the game state with default values for raw plasma, refined elixir, heat, score, and turn count.
     initial_state = %{
       raw_plasma: 0,
       refined_elixir: 0,
@@ -24,11 +29,13 @@ defmodule PlasmaElixir do
     loop(initial_state)
   end
 
+  # handle the game over condition when heat reaches or exceeds the maximum heat level, indicating a meltdown. Print the final score and turns survived.
   defp loop(%{heat: heat} = state) when heat >= @max_heat do
     IO.puts("\n💥 CRITICAL MELTDOWN! Heat reached #{heat}%.")
     IO.puts("Final Score: #{state.score} | Turns Survived: #{state.turn}")
   end
 
+  # handle the win condition when the score reaches or exceeds the target score, indicating that the reactor has been stabilized. Print the final score and turns taken to achieve it.
   defp loop(%{score: score} = state) when score >= @target_score do
     IO.puts(
       "\n🏆 REACTOR STABILIZED! You reached #{score} points in #{state.turn} turns!"
@@ -37,7 +44,9 @@ defmodule PlasmaElixir do
     IO.puts("Final Refined Elixir: #{state.refined_elixir}")
   end
 
+  # main game loop that prints the current status, prompts the user for an action, and handles the action accordingly. The loop continues until the player either wins or loses.
   defp loop(state) do
+    # calculate the score multiplier based on the current heat level, which affects the points earned when refining plasma into elixir.
     multiplier = calculate_multiplier(state.heat)
 
     IO.puts("-----------------------------------------")
@@ -54,7 +63,10 @@ defmodule PlasmaElixir do
     IO.puts("[3] Vent Coolant    (-Heat, +Small Score)")
     IO.puts("[4] Quit")
 
+    # prompt the user for input and trim any whitespace from the input string.
     choice = IO.gets("\nChoose an action (1-4): ") |> String.trim()
+
+    # handle the user's input by calling the appropriate function for siphoning plasma, refining elixir, venting coolant, or quitting. After each action, the loop continues until the player either wins or loses.
     handle_action(choice, state)
   end
 
@@ -120,6 +132,7 @@ defmodule PlasmaElixir do
     loop(state)
   end
 
+  # calculate the score multiplier based on the current heat level. Higher heat levels yield higher multipliers, but reaching the maximum heat level results in a meltdown. The multiplier is determined by a series of conditional checks against the heat percentage.
   defp calculate_multiplier(heat) do
     cond do
       heat >= 80 -> 3.0
@@ -130,4 +143,5 @@ defmodule PlasmaElixir do
   end
 end
 
+# start the PlasmaElixir game by calling the start function, which initializes the game state and enters the main game loop.
 PlasmaElixir.start()
